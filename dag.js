@@ -13,6 +13,6 @@ root.querySelector('[data-prev]')?.addEventListener('click',()=>{selected--;rend
 root.querySelector('[data-sop]')?.addEventListener('click',e=>{selectedSop(e.currentTarget.dataset.sop)});
 root.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{const n=data.stages.flatMap(s=>s.nodes).find(x=>x.id===b.dataset.node),panel=b.nextElementSibling;const open=panel.hidden;b.setAttribute('aria-expanded',String(open));panel.hidden=!open;if(open)panel.innerHTML=`<dl>${[['输入',n.inputs],['前置条件',n.precondition],['输出',n.outputs],['成功判据',n.postcondition],['异常出口',n.failure]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;});
 }
-function selectedSop(id){const search=document.getElementById('search'),filter=document.getElementById('filter');search.value='';filter.value='all';search.dispatchEvent(new Event('input'));document.querySelector(`#stepnav [data-id="${id}"]`)?.click();}
+function selectedSop(id){window.selectProtocolRoute?.('fenta',id);const search=document.getElementById('search'),filter=document.getElementById('filter');search.value='';filter.value='all';search.dispatchEvent(new Event('input'));document.querySelector(`#stepnav [data-id="${id}"]`)?.click();}
 render();
 })();
