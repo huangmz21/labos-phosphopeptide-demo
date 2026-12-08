@@ -1,0 +1,3317 @@
+{
+  "version": "serial-embodied-design-1",
+  "mode": "设计图 · 能力假设，未执行",
+  "stages": [
+    {
+      "id": "01",
+      "title": "确认方案与样品身份",
+      "output": "冻结的实验配置与容器清单",
+      "resources": [
+        "样品清单",
+        "条码/标签"
+      ],
+      "nodes": [
+        {
+          "id": "01.01",
+          "type": "计算",
+          "label": "核对加标、对照、重复数及分析路线",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对加标、对照、重复数及分析路线的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "01.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "01.02",
+          "type": "感知",
+          "label": "识别样品、试剂、耗材和管位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "识别样品、试剂、耗材和管位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "01.01"
+          ],
+          "on_error": "01.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "01.03",
+          "type": "验收",
+          "label": "检查设备能力与未确定参数",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "检查设备能力与未确定参数的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "01.02"
+          ],
+          "on_error": "01.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "01.04",
+          "type": "计算",
+          "label": "生成样品、分段及容器映射",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "生成样品、分段及容器映射的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "01.03"
+          ],
+          "on_error": "01.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "01",
+      "depends_on": [],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "01.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "02",
+      "title": "样品准备、重溶与加标",
+      "output": "已准备的样品及加标记录",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "样品管",
+        "按需使用 SpeedVac"
+      ],
+      "nodes": [
+        {
+          "id": "02.01",
+          "type": "感知",
+          "label": "核对样品身份与干燥/净化状态",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对样品身份与干燥/净化状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.02",
+          "type": "人工/外部",
+          "label": "按冻结方案完成所需前处理，已合格则跳过",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按冻结方案完成所需前处理，已合格则跳过的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.01"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.03",
+          "type": "机器人",
+          "label": "将样品管放入操作位并开盖",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将样品管放入操作位并开盖的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.02"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.04",
+          "type": "机器人",
+          "label": "装配新枪头并核对结合缓冲液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "装配新枪头并核对结合缓冲液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.03"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.05",
+          "type": "设备",
+          "label": "按确认参数加入重溶液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按确认参数加入重溶液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.04"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.06",
+          "type": "机器人",
+          "label": "盖合并转运至混匀位置",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "盖合并转运至混匀位置的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.05"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.07",
+          "type": "设备",
+          "label": "执行已验证的重溶混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "执行已验证的重溶混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.06"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.08",
+          "type": "验收",
+          "label": "确认重溶状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认重溶状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.07"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.09",
+          "type": "设备",
+          "label": "按冻结方案完成加标操作及换头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按冻结方案完成加标操作及换头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.08"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.10",
+          "type": "验收",
+          "label": "核对实际加入量和样品状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对实际加入量和样品状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.09"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "02.11",
+          "type": "计算",
+          "label": "保存样品与加标记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "保存样品与加标记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "02.10"
+          ],
+          "on_error": "02.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "02",
+      "depends_on": [
+        "01"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "02.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "03",
+      "title": "记录输入与留取参考样",
+      "output": "实际富集输入量及 INPUT 参考样",
+      "resources": [
+        "移液器",
+        "INPUT 管",
+        "样品管"
+      ],
+      "nodes": [
+        {
+          "id": "03.01",
+          "type": "感知",
+          "label": "核对反应样品与 INPUT 管",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应样品与 INPUT 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "03.02",
+          "type": "机器人",
+          "label": "开盖并装新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖并装新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "03.01"
+          ],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "03.03",
+          "type": "设备",
+          "label": "按研究方案留取输入等分试样",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按研究方案留取输入等分试样的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "03.02"
+          ],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "03.04",
+          "type": "验收",
+          "label": "核实转移量和两管身份",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核实转移量和两管身份的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "03.03"
+          ],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "03.05",
+          "type": "机器人",
+          "label": "退头、盖合并放回指定位置",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并放回指定位置的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "03.04"
+          ],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "03.06",
+          "type": "计算",
+          "label": "扣除取样量，记录实际富集输入",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "扣除取样量，记录实际富集输入的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "03.05"
+          ],
+          "on_error": "03.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "01",
+      "depends_on": [
+        "02"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "03.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "04",
+      "title": "取磁珠并去储存液",
+      "output": "去储存液后的湿润磁珠",
+      "resources": [
+        "宽口枪头",
+        "移液器",
+        "磁架",
+        "废液容器"
+      ],
+      "nodes": [
+        {
+          "id": "04.01",
+          "type": "感知",
+          "label": "核对磁珠库存与反应管",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对磁珠库存与反应管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.02",
+          "type": "设备",
+          "label": "按适用方法重悬库存磁珠",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按适用方法重悬库存磁珠的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.01"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.03",
+          "type": "机器人",
+          "label": "装配宽口枪头并定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "装配宽口枪头并定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.02"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.04",
+          "type": "设备",
+          "label": "取珠并转移至指定管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "取珠并转移至指定管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.03"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.05",
+          "type": "机器人",
+          "label": "退头、盖合并将管放入磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并将管放入磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.04"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.06",
+          "type": "验收",
+          "label": "确认分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.05"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.07",
+          "type": "机器人",
+          "label": "开盖并装新枪头，避开珠团",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖并装新枪头，避开珠团的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.06"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.08",
+          "type": "设备",
+          "label": "吸取储存液并排入废液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取储存液并排入废液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.07"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.09",
+          "type": "验收",
+          "label": "确认珠保留且未干燥",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留且未干燥的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.08"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.10",
+          "type": "机器人",
+          "label": "退头并保持规定容器状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并保持规定容器状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.09"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "04.11",
+          "type": "计算",
+          "label": "记录珠量及准备状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "记录珠量及准备状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "04.10"
+          ],
+          "on_error": "04.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "03",
+      "depends_on": [
+        "03"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "04.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "05",
+      "title": "磁珠平衡第 1 轮",
+      "output": "已完成本轮平衡的磁珠；上清进入废液",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "废液"
+      ],
+      "nodes": [
+        {
+          "id": "05.01",
+          "type": "感知",
+          "label": "核对反应管、平衡缓冲液与废液目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、平衡缓冲液与废液目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.01"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.02"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.04",
+          "type": "设备",
+          "label": "定量吸排本轮洗液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮洗液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.03"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.04"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.05"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.06"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.07"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.08"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.10",
+          "type": "设备",
+          "label": "吸取上清并排入指定容器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入指定容器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.09"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.11",
+          "type": "验收",
+          "label": "确认珠保留、废液目的地及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、废液目的地及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.10"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.11"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "05.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "05.12"
+          ],
+          "on_error": "05.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "04",
+      "depends_on": [
+        "04"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "05.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "06",
+      "title": "磁珠平衡第 2 轮",
+      "output": "已完成本轮平衡的磁珠；上清进入废液",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "废液"
+      ],
+      "nodes": [
+        {
+          "id": "06.01",
+          "type": "感知",
+          "label": "核对反应管、平衡缓冲液与废液目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、平衡缓冲液与废液目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.01"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.02"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.04",
+          "type": "设备",
+          "label": "定量吸排本轮洗液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮洗液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.03"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.04"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.05"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.06"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.07"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.08"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.10",
+          "type": "设备",
+          "label": "吸取上清并排入指定容器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入指定容器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.09"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.11",
+          "type": "验收",
+          "label": "确认珠保留、废液目的地及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、废液目的地及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.10"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.11"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "06.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "06.12"
+          ],
+          "on_error": "06.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "04",
+      "depends_on": [
+        "05"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "06.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "07",
+      "title": "重悬磁珠并加入样品",
+      "output": "样品与磁珠合并后的反应管",
+      "resources": [
+        "宽口枪头",
+        "移液器",
+        "磁珠管",
+        "样品管"
+      ],
+      "nodes": [
+        {
+          "id": "07.01",
+          "type": "感知",
+          "label": "核对样品准备与两轮平衡完成记录",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对样品准备与两轮平衡完成记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.02",
+          "type": "机器人",
+          "label": "将磁珠管移离磁架，放稳并开盖",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将磁珠管移离磁架，放稳并开盖的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.01"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.03",
+          "type": "机器人",
+          "label": "装合适枪头，加入指定重悬液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "装合适枪头，加入指定重悬液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.02"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.04",
+          "type": "设备",
+          "label": "按验证方法重悬磁珠",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按验证方法重悬磁珠的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.03"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.05",
+          "type": "设备",
+          "label": "用合适宽口枪头将珠悬液转入样品管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "用合适宽口枪头将珠悬液转入样品管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.04"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.06",
+          "type": "验收",
+          "label": "确认转移、目标身份及残留情况",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认转移、目标身份及残留情况的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.05"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.07",
+          "type": "机器人",
+          "label": "退头并盖合反应管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并盖合反应管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.06"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "07.08",
+          "type": "计算",
+          "label": "提交合并后的物料来源关系",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交合并后的物料来源关系的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "07.07"
+          ],
+          "on_error": "07.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "05",
+      "depends_on": [
+        "06"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "07.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "08",
+      "title": "端对端混匀结合",
+      "output": "结合孵育完成的反应管",
+      "resources": [
+        "机械臂（装卸阶段）",
+        "旋转混匀器槽位"
+      ],
+      "nodes": [
+        {
+          "id": "08.01",
+          "type": "感知",
+          "label": "核对反应管与混匀器状态",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管与混匀器状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.02",
+          "type": "验收",
+          "label": "确认盖合及夹具适配",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认盖合及夹具适配的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.01"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.03",
+          "type": "机器人",
+          "label": "抓取并装入旋转混匀器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "抓取并装入旋转混匀器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.02"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.04",
+          "type": "验收",
+          "label": "确认夹紧，机械臂退至安全位置",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认夹紧，机械臂退至安全位置的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.03"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.05",
+          "type": "计算",
+          "label": "释放装载阶段机械臂资源，保留槽位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "释放装载阶段机械臂资源，保留槽位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.04"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.06",
+          "type": "设备",
+          "label": "启动端对端混匀并记录有效孵育时间",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "启动端对端混匀并记录有效孵育时间的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.05"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.07",
+          "type": "验收",
+          "label": "核对时间、设备运行及完成状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对时间、设备运行及完成状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.06"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.08",
+          "type": "设备",
+          "label": "停止设备并确认可卸载",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止设备并确认可卸载的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.07"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "08.09",
+          "type": "计算",
+          "label": "提交孵育记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交孵育记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "08.08"
+          ],
+          "on_error": "08.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "06",
+      "depends_on": [
+        "07"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "08.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "09",
+      "title": "磁分离并收集流穿液",
+      "output": "FT；磁珠仍留在反应管",
+      "resources": [
+        "机械臂",
+        "磁架",
+        "移液器",
+        "FT 管"
+      ],
+      "nodes": [
+        {
+          "id": "09.01",
+          "type": "感知",
+          "label": "确认旋转器已停及反应管身份",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认旋转器已停及反应管身份的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.02",
+          "type": "机器人",
+          "label": "卸载并转运到磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "卸载并转运到磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.01"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.03",
+          "type": "验收",
+          "label": "等待并确认分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.02"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.04",
+          "type": "感知",
+          "label": "核对 FT 管与珠团位置",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对 FT 管与珠团位置的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.03"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.05",
+          "type": "机器人",
+          "label": "开盖、装新枪头并定位至上清",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并定位至上清的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.04"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.06",
+          "type": "设备",
+          "label": "吸取上清并排入 FT 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入 FT 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.05"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.07",
+          "type": "验收",
+          "label": "核对转移结果与珠保留",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对转移结果与珠保留的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.06"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.08",
+          "type": "机器人",
+          "label": "退头，封存 FT 并保持反应管规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头，封存 FT 并保持反应管规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.07"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "09.09",
+          "type": "计算",
+          "label": "提交 FT 来源和体积记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交 FT 来源和体积记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "09.08"
+          ],
+          "on_error": "09.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "07",
+      "depends_on": [
+        "08"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "09.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "10",
+      "title": "缓冲液洗涤第 1 轮",
+      "output": "W1；保留磁珠进入下一步",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "W1 管"
+      ],
+      "nodes": [
+        {
+          "id": "10.01",
+          "type": "感知",
+          "label": "核对反应管、洗液与收集目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、洗液与收集目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.01"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.02"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.04",
+          "type": "设备",
+          "label": "定量吸排本轮洗液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮洗液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.03"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.04"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.05"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.06"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.07"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.08"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.10",
+          "type": "设备",
+          "label": "吸取上清并排入W1 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入W1 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.09"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.11",
+          "type": "验收",
+          "label": "确认珠保留、分段身份及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、分段身份及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.10"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.11"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "10.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "10.12"
+          ],
+          "on_error": "10.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "08",
+      "depends_on": [
+        "09"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "10.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "11",
+      "title": "缓冲液洗涤第 2 轮",
+      "output": "W2；保留磁珠进入下一步",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "W2 管"
+      ],
+      "nodes": [
+        {
+          "id": "11.01",
+          "type": "感知",
+          "label": "核对反应管、洗液与收集目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、洗液与收集目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.01"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.02"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.04",
+          "type": "设备",
+          "label": "定量吸排本轮洗液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮洗液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.03"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.04"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.05"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.06"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.07"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.08"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.10",
+          "type": "设备",
+          "label": "吸取上清并排入W2 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入W2 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.09"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.11",
+          "type": "验收",
+          "label": "确认珠保留、分段身份及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、分段身份及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.10"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.11"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "11.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "11.12"
+          ],
+          "on_error": "11.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "08",
+      "depends_on": [
+        "10"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "11.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "12",
+      "title": "缓冲液洗涤第 3 轮",
+      "output": "W3；保留磁珠进入下一步",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "W3 管"
+      ],
+      "nodes": [
+        {
+          "id": "12.01",
+          "type": "感知",
+          "label": "核对反应管、洗液与收集目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、洗液与收集目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.01"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.02"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.04",
+          "type": "设备",
+          "label": "定量吸排本轮洗液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮洗液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.03"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.04"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.05"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.06"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.07"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.08"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.10",
+          "type": "设备",
+          "label": "吸取上清并排入W3 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入W3 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.09"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.11",
+          "type": "验收",
+          "label": "确认珠保留、分段身份及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、分段身份及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.10"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.11"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "12.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "12.12"
+          ],
+          "on_error": "12.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "08",
+      "depends_on": [
+        "11"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "12.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "13",
+      "title": "MS 级水洗",
+      "output": "W4；保留磁珠进入洗脱",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "W4 管"
+      ],
+      "nodes": [
+        {
+          "id": "13.01",
+          "type": "感知",
+          "label": "核对反应管、MS 级水与收集目的地",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、MS 级水与收集目的地的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.02",
+          "type": "机器人",
+          "label": "将带盖反应管移离磁架并放稳",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将带盖反应管移离磁架并放稳的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.01"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.03",
+          "type": "机器人",
+          "label": "开盖，装配合适的新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖，装配合适的新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.02"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.04",
+          "type": "设备",
+          "label": "定量吸排本轮MS 级水",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "定量吸排本轮MS 级水的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.03"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.05",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.04"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.06",
+          "type": "设备",
+          "label": "短暂涡旋混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.05"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.07",
+          "type": "机器人",
+          "label": "停止后转运至磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "停止后转运至磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.06"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.08",
+          "type": "验收",
+          "label": "等待并确认磁珠分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "等待并确认磁珠分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.07"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.09",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团定位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团定位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.08"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.10",
+          "type": "设备",
+          "label": "吸取上清并排入W4 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "吸取上清并排入W4 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.09"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.11",
+          "type": "验收",
+          "label": "确认珠保留、分段身份及转移结果",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认珠保留、分段身份及转移结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.10"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.12",
+          "type": "机器人",
+          "label": "退头并将容器置于规定状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并将容器置于规定状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.11"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "13.13",
+          "type": "计算",
+          "label": "提交本轮物料与证据记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交本轮物料与证据记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "13.12"
+          ],
+          "on_error": "13.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "09",
+      "depends_on": [
+        "12"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "13.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "14",
+      "title": "第 1 轮洗脱",
+      "output": "E1；反应管剩余磁珠状态",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "E1 管"
+      ],
+      "nodes": [
+        {
+          "id": "14.01",
+          "type": "感知",
+          "label": "核对反应管、洗脱液与 E1 管",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、洗脱液与 E1 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.02",
+          "type": "机器人",
+          "label": "离磁、放稳、开盖并装新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "离磁、放稳、开盖并装新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.01"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.03",
+          "type": "设备",
+          "label": "加入已确定体积的洗脱液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "加入已确定体积的洗脱液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.02"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.04",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.03"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.05",
+          "type": "设备",
+          "label": "短暂涡旋并按方案孵育",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋并按方案孵育的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.04"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.06",
+          "type": "机器人",
+          "label": "将反应管转运到磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将反应管转运到磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.05"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.07",
+          "type": "验收",
+          "label": "确认分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.06"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.08",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.07"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.09",
+          "type": "设备",
+          "label": "将洗脱上清转入 E1 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将洗脱上清转入 E1 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.08"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.10",
+          "type": "验收",
+          "label": "确认转移结果并检查珠粒带出",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认转移结果并检查珠粒带出的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.09"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.11",
+          "type": "机器人",
+          "label": "退头并封存 E1",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并封存 E1的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.10"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "14.12",
+          "type": "计算",
+          "label": "提交洗脱分段、体积及证据",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交洗脱分段、体积及证据的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "14.11"
+          ],
+          "on_error": "14.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "10",
+      "depends_on": [
+        "13"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "14.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "15",
+      "title": "第 2 轮洗脱",
+      "output": "E2；反应管剩余磁珠状态",
+      "resources": [
+        "机械臂",
+        "移液器",
+        "涡旋器",
+        "磁架",
+        "E2 管"
+      ],
+      "nodes": [
+        {
+          "id": "15.01",
+          "type": "感知",
+          "label": "核对反应管、洗脱液与 E2 管",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对反应管、洗脱液与 E2 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.02",
+          "type": "机器人",
+          "label": "离磁、放稳、开盖并装新枪头",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "离磁、放稳、开盖并装新枪头的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.01"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.03",
+          "type": "设备",
+          "label": "加入已确定体积的洗脱液",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "加入已确定体积的洗脱液的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.02"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.04",
+          "type": "机器人",
+          "label": "退头、盖合并转运至涡旋器",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头、盖合并转运至涡旋器的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.03"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.05",
+          "type": "设备",
+          "label": "短暂涡旋并按方案孵育",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "短暂涡旋并按方案孵育的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.04"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.06",
+          "type": "机器人",
+          "label": "将反应管转运到磁架",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将反应管转运到磁架的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.05"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.07",
+          "type": "验收",
+          "label": "确认分离完成",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认分离完成的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.06"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.08",
+          "type": "机器人",
+          "label": "开盖、装新枪头并避开珠团",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "开盖、装新枪头并避开珠团的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.07"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.09",
+          "type": "设备",
+          "label": "将洗脱上清转入 E2 管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "将洗脱上清转入 E2 管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.08"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.10",
+          "type": "验收",
+          "label": "确认转移结果并检查珠粒带出",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认转移结果并检查珠粒带出的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.09"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.11",
+          "type": "机器人",
+          "label": "退头并封存 E2",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "退头并封存 E2的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.10"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "15.12",
+          "type": "计算",
+          "label": "提交洗脱分段、体积及证据",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交洗脱分段、体积及证据的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "15.11"
+          ],
+          "on_error": "15.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "10",
+      "depends_on": [
+        "14"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "15.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "16",
+      "title": "洗脱液路线与珠残留清理",
+      "output": "按已选路线处理后的洗脱产物",
+      "resources": [
+        "移液器",
+        "按方案使用离心机/C18耗材"
+      ],
+      "nodes": [
+        {
+          "id": "16.01",
+          "type": "计算",
+          "label": "读取已冻结的 E1/E2 分测、等分或合并路线",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "读取已冻结的 E1/E2 分测、等分或合并路线的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "16.02",
+          "type": "感知",
+          "label": "核对产物身份与珠残留证据",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对产物身份与珠残留证据的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "16.01"
+          ],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "16.03",
+          "type": "人工/外部",
+          "label": "执行所选清理子流程：离心需配平/停转验收，C18 需匹配耗材规程",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "执行所选清理子流程：离心需配平/停转验收，C18 需匹配耗材规程的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "16.02"
+          ],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "16.04",
+          "type": "设备",
+          "label": "按路线转移上清、等分或合并",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按路线转移上清、等分或合并的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "16.03"
+          ],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "16.05",
+          "type": "验收",
+          "label": "确认处理结果与新容器身份",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认处理结果与新容器身份的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "16.04"
+          ],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "16.06",
+          "type": "计算",
+          "label": "记录清理损失及来源映射，避免重复计量",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "记录清理损失及来源映射，避免重复计量的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "16.05"
+          ],
+          "on_error": "16.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "11",
+      "depends_on": [
+        "15"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "16.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "17",
+      "title": "洗脱产物干燥与重溶",
+      "output": "已登记体积的洗脱分析样品",
+      "resources": [
+        "机械臂",
+        "SpeedVac",
+        "移液器"
+      ],
+      "nodes": [
+        {
+          "id": "17.01",
+          "type": "感知",
+          "label": "确认产物身份与浓缩仪可装载状态",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认产物身份与浓缩仪可装载状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.02",
+          "type": "机器人",
+          "label": "按机型要求装载并固定样品管",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按机型要求装载并固定样品管的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.01"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.03",
+          "type": "验收",
+          "label": "核对装载、配平、盖锁及样品通气条件",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对装载、配平、盖锁及样品通气条件的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.02"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.04",
+          "type": "设备",
+          "label": "执行已验证干燥程序并监测终点",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "执行已验证干燥程序并监测终点的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.03"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.05",
+          "type": "验收",
+          "label": "确认停转、常压且允许开盖",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认停转、常压且允许开盖的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.04"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.06",
+          "type": "机器人",
+          "label": "卸载并放入重溶操作位",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "卸载并放入重溶操作位的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.05"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.07",
+          "type": "设备",
+          "label": "换新枪头加入指定重溶溶剂",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "换新枪头加入指定重溶溶剂的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.06"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.08",
+          "type": "设备",
+          "label": "按方案混匀",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按方案混匀的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.07"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.09",
+          "type": "验收",
+          "label": "确认重溶与实际体积",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "确认重溶与实际体积的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.08"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "17.10",
+          "type": "计算",
+          "label": "提交容器、体积及进样映射",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "提交容器、体积及进样映射的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "17.09"
+          ],
+          "on_error": "17.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "12",
+      "depends_on": [
+        "16"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "17.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "18",
+      "title": "输入及损失分段的分析前处理",
+      "output": "INPUT、FT、W1–W4 的可分析样品",
+      "resources": [
+        "按各基质方法分配设备",
+        "移液器"
+      ],
+      "nodes": [
+        {
+          "id": "18.01",
+          "type": "计算",
+          "label": "按顺序列出 INPUT、FT、W1、W2、W3、W4",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按顺序列出 INPUT、FT、W1、W2、W3、W4的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "18.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "18.02",
+          "type": "感知",
+          "label": "逐管核对身份、体积及保存状态",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "逐管核对身份、体积及保存状态的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "18.01"
+          ],
+          "on_error": "18.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "18.03",
+          "type": "人工/外部",
+          "label": "逐管执行各自已验证的脱盐/稀释/其他前处理",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "逐管执行各自已验证的脱盐/稀释/其他前处理的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "18.02"
+          ],
+          "on_error": "18.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "18.04",
+          "type": "验收",
+          "label": "逐管确认前处理与进样适配性",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "逐管确认前处理与进样适配性的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "18.03"
+          ],
+          "on_error": "18.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "18.05",
+          "type": "计算",
+          "label": "登记稀释、取样和前处理回收记录",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "登记稀释、取样和前处理回收记录的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "18.04"
+          ],
+          "on_error": "18.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "13",
+      "depends_on": [
+        "17"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "18.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "19",
+      "title": "LC–MS/MS 检测与 QC",
+      "output": "谱图、校准结果与 QC 状态",
+      "resources": [
+        "检测交接位",
+        "LC–MS/MS"
+      ],
+      "nodes": [
+        {
+          "id": "19.01",
+          "type": "计算",
+          "label": "生成样品清单、方法和进样顺序",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "生成样品清单、方法和进样顺序的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "19.02",
+          "type": "感知",
+          "label": "核对瓶位与样品身份",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对瓶位与样品身份的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "19.01"
+          ],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "19.03",
+          "type": "人工/外部",
+          "label": "完成检测平台交接与装载",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "完成检测平台交接与装载的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "19.02"
+          ],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "19.04",
+          "type": "设备",
+          "label": "按既定方法采集样品和 QC",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "按既定方法采集样品和 QC的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "19.03"
+          ],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "19.05",
+          "type": "验收",
+          "label": "验收数据完整性与定量 QC",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "验收数据完整性与定量 QC的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "19.04"
+          ],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "19.06",
+          "type": "计算",
+          "label": "关联原始数据、方法版本和样品 ID",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "关联原始数据、方法版本和样品 ID的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "19.05"
+          ],
+          "on_error": "19.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "13",
+      "depends_on": [
+        "18"
+      ],
+      "on_success": "next_stage",
+      "hold": {
+        "id": "19.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "20",
+      "title": "回收与阶段损失分析",
+      "output": "逐肽回收、分段损失及未解释差额",
+      "resources": [
+        "分析工作站"
+      ],
+      "nodes": [
+        {
+          "id": "20.01",
+          "type": "计算",
+          "label": "汇集实际输入及全部分段定量结果",
+          "inputs": "主节点输入、样品/容器 ID、已分配资源、技能版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "汇集实际输入及全部分段定量结果的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "20.02",
+          "type": "验收",
+          "label": "核对校准、空白、稀释和取样校正",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "核对校准、空白、稀释和取样校正的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "20.01"
+          ],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "20.03",
+          "type": "计算",
+          "label": "计算逐肽回收及 FT/W1–W4 损失",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "计算逐肽回收及 FT/W1–W4 损失的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "20.02"
+          ],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "20.04",
+          "type": "验收",
+          "label": "排除 E1/E2 与合并产物重复计量",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "带时间戳的观测与判定证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "排除 E1/E2 与合并产物重复计量的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "20.03"
+          ],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "20.05",
+          "type": "计算",
+          "label": "报告未解释差额及证据缺口",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "报告未解释差额及证据缺口的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "20.04"
+          ],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        },
+        {
+          "id": "20.06",
+          "type": "计算",
+          "label": "生成下一次实验建议，作为新的运行版本",
+          "inputs": "前序已验收状态、样品/容器 ID、当前世界状态版本",
+          "outputs": "动作结果、更新后的物体/设备状态、执行证据",
+          "precondition": "身份一致；观测有效；所需资源已预约；前一步已完成",
+          "postcondition": "生成下一次实验建议，作为新的运行版本的结果已核实，证据关联到本次执行",
+          "failure": "暂停当前子图，保留相关资源；核实实际状态后选择恢复，不自动重放有物理副作用的操作",
+          "depends_on": [
+            "20.05"
+          ],
+          "on_error": "20.HOLD",
+          "evidence_status": "required_not_observed"
+        }
+      ],
+      "sop": "14",
+      "depends_on": [
+        "19"
+      ],
+      "on_success": "complete",
+      "hold": {
+        "id": "20.HOLD",
+        "state": "HOLD_AND_RECONCILE",
+        "automatic_retry": false
+      }
+    }
+  ],
+  "semantics": {
+    "main": "严格串行；所有前序验收通过才推进",
+    "subgraph": "成功路径串行；状态不确定转入 HOLD；恢复需单独验证",
+    "data": "跨节点数据按样品、容器及版本引用，不复制实物"
+  }
+}

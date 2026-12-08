@@ -1,0 +1,399 @@
+[
+  {
+    "number": "01",
+    "name": "magnetic_separator",
+    "title": "16位磁力架",
+    "sop_stages": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "prim_path": "/World/OMICS001/magnetic_separator",
+    "position_m": [
+      0.05,
+      -0.18,
+      0.79
+    ],
+    "label_prims": [
+      "/World/OMICS001/magnetic_separator_front_number_plate",
+      "/World/OMICS001/magnetic_separator_top_number_plate"
+    ]
+  },
+  {
+    "number": "02",
+    "name": "pipette_dock",
+    "title": "电子移液器与停靠座",
+    "sop_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "prim_path": "/World/OMICS001/pipette_dock",
+    "position_m": [
+      0.43,
+      -0.11,
+      0.79
+    ],
+    "label_prims": [
+      "/World/OMICS001/pipette_dock_front_number_plate",
+      "/World/OMICS001/pipette_dock_top_number_plate"
+    ]
+  },
+  {
+    "number": "03",
+    "name": "tip_rack",
+    "title": "普通与宽口枪头架",
+    "sop_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "prim_path": "/World/OMICS001/tip_rack",
+    "position_m": [
+      0.3,
+      -0.28,
+      0.79
+    ],
+    "label_prims": [
+      "/World/OMICS001/tip_rack_front_number_plate",
+      "/World/OMICS001/tip_rack_top_number_plate"
+    ]
+  },
+  {
+    "number": "04",
+    "name": "fraction_rack",
+    "title": "16位分段收集管架",
+    "sop_stages": [
+      1,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "prim_path": "/World/OMICS001/fraction_rack",
+    "position_m": [
+      0.16,
+      0.015,
+      0.785
+    ],
+    "label_prims": [
+      "/World/OMICS001/fraction_rack_front_number_plate",
+      "/World/OMICS001/fraction_rack_top_number_plate"
+    ]
+  },
+  {
+    "number": "05",
+    "name": "reagent_rack",
+    "title": "样品、磁珠与六类试剂区",
+    "sop_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      13
+    ],
+    "prim_path": "/World/OMICS001/reagent_rack",
+    "position_m": [
+      -0.14,
+      0.25,
+      0.78
+    ],
+    "label_prims": [
+      "/World/OMICS001/reagent_rack_front_number_plate",
+      "/World/OMICS001/reagent_rack_top_number_plate"
+    ]
+  },
+  {
+    "number": "06",
+    "name": "mixer",
+    "title": "涡旋混匀器",
+    "sop_stages": [
+      4,
+      5,
+      8,
+      9,
+      10
+    ],
+    "prim_path": "/World/OMICS001/mixer",
+    "position_m": [
+      0.22,
+      0.27,
+      0.81
+    ],
+    "label_prims": [
+      "/World/OMICS001/mixer_front_number_plate",
+      "/World/OMICS001/mixer_top_number_plate"
+    ]
+  },
+  {
+    "number": "07",
+    "name": "speedvac",
+    "title": "SpeedVac 真空离心浓缩仪",
+    "sop_stages": [
+      2,
+      12
+    ],
+    "prim_path": "/World/OMICS001/speedvac",
+    "position_m": [
+      0.94,
+      0.25,
+      0.9
+    ],
+    "label_prims": [
+      "/World/OMICS001/speedvac_front_number_plate",
+      "/World/OMICS001/speedvac_top_number_plate"
+    ]
+  },
+  {
+    "number": "08",
+    "name": "vacuum_pump",
+    "title": "配套真空泵",
+    "sop_stages": [
+      2,
+      12
+    ],
+    "prim_path": "/World/OMICS001/vacuum_pump",
+    "position_m": [
+      1.3,
+      0.25,
+      0.85
+    ],
+    "label_prims": [
+      "/World/OMICS001/vacuum_pump_front_number_plate",
+      "/World/OMICS001/vacuum_pump_top_number_plate"
+    ]
+  },
+  {
+    "number": "09",
+    "name": "cold_trap",
+    "title": "冷阱与冷凝捕集装置",
+    "sop_stages": [
+      2,
+      12
+    ],
+    "prim_path": "/World/OMICS001/cold_trap",
+    "position_m": [
+      1.58,
+      0.25,
+      0.885
+    ],
+    "label_prims": [
+      "/World/OMICS001/cold_trap_front_number_plate",
+      "/World/OMICS001/cold_trap_top_number_plate"
+    ]
+  },
+  {
+    "number": "10",
+    "name": "microcentrifuge",
+    "title": "微量离心机与平衡管",
+    "sop_stages": [
+      11
+    ],
+    "prim_path": "/World/OMICS001/microcentrifuge",
+    "position_m": [
+      1.99,
+      0.25,
+      0.89
+    ],
+    "label_prims": [
+      "/World/OMICS001/microcentrifuge_front_number_plate",
+      "/World/OMICS001/microcentrifuge_top_number_plate"
+    ]
+  },
+  {
+    "number": "11",
+    "name": "end_over_end_rotator",
+    "title": "端对端旋转混匀器",
+    "sop_stages": [
+      6
+    ],
+    "prim_path": "/World/OMICS001/end_over_end_rotator",
+    "position_m": [
+      0.95,
+      -0.27,
+      0.81
+    ],
+    "label_prims": [
+      "/World/OMICS001/end_over_end_rotator_front_number_plate",
+      "/World/OMICS001/end_over_end_rotator_top_number_plate"
+    ]
+  },
+  {
+    "number": "12",
+    "name": "c18_cleanup",
+    "title": "C18 枪头与捕集柱耗材站",
+    "sop_stages": [
+      11
+    ],
+    "prim_path": "/World/OMICS001/c18_cleanup",
+    "position_m": [
+      1.35,
+      -0.27,
+      0.79
+    ],
+    "label_prims": [
+      "/World/OMICS001/c18_cleanup_front_number_plate",
+      "/World/OMICS001/c18_cleanup_top_number_plate"
+    ]
+  },
+  {
+    "number": "13",
+    "name": "lcms_vial_rack",
+    "title": "进样瓶、内插管与交接架",
+    "sop_stages": [
+      13
+    ],
+    "prim_path": "/World/OMICS001/lcms_vial_rack",
+    "position_m": [
+      1.64,
+      -0.27,
+      0.79
+    ],
+    "label_prims": [
+      "/World/OMICS001/lcms_vial_rack_front_number_plate",
+      "/World/OMICS001/lcms_vial_rack_top_number_plate"
+    ]
+  },
+  {
+    "number": "14",
+    "name": "LCMS_external_handoff",
+    "title": "LC–MS/MS 与自动进样器",
+    "sop_stages": [
+      13,
+      14
+    ],
+    "prim_path": "/World/OMICS001/LCMS_external_handoff",
+    "position_m": [
+      2.66,
+      0.18,
+      1.075
+    ],
+    "label_prims": [
+      "/World/OMICS001/LCMS_external_handoff_front_number_plate",
+      "/World/OMICS001/LCMS_external_handoff_top_number_plate"
+    ]
+  },
+  {
+    "number": "15",
+    "name": "analysis_terminal",
+    "title": "分析工作站与计时显示",
+    "sop_stages": [
+      1,
+      6,
+      10,
+      14
+    ],
+    "prim_path": "/World/OMICS001/analysis_terminal",
+    "position_m": [
+      1.99,
+      -0.27,
+      0.78
+    ],
+    "label_prims": [
+      "/World/OMICS001/analysis_terminal_front_number_plate",
+      "/World/OMICS001/analysis_terminal_top_number_plate"
+    ]
+  },
+  {
+    "number": "16",
+    "name": "liquid_waste",
+    "title": "废液收集瓶",
+    "sop_stages": [
+      3,
+      4
+    ],
+    "prim_path": "/World/OMICS001/liquid_waste",
+    "position_m": [
+      0.52,
+      0.08,
+      0.81
+    ],
+    "label_prims": [
+      "/World/OMICS001/liquid_waste_front_number_plate",
+      "/World/OMICS001/liquid_waste_top_number_plate"
+    ]
+  },
+  {
+    "number": "17",
+    "name": "tip_waste",
+    "title": "废枪头收集盒",
+    "sop_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "prim_path": "/World/OMICS001/tip_waste",
+    "position_m": [
+      0.48,
+      0.3,
+      0.82
+    ],
+    "label_prims": [
+      "/World/OMICS001/tip_waste_front_number_plate",
+      "/World/OMICS001/tip_waste_top_number_plate"
+    ]
+  },
+  {
+    "number": "18",
+    "name": "barcode_station",
+    "title": "样品条码扫描与标签站",
+    "sop_stages": [
+      1,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "prim_path": "/World/OMICS001/barcode_station",
+    "position_m": [
+      -0.18,
+      -0.32,
+      0.785
+    ],
+    "label_prims": [
+      "/World/OMICS001/barcode_station_front_number_plate",
+      "/World/OMICS001/barcode_station_top_number_plate"
+    ]
+  }
+]

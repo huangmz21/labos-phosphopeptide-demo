@@ -1,0 +1,30 @@
+{
+  "fraction_slots": [
+    "INPUT",
+    "FT",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "E1",
+    "E2",
+    "POOL",
+    "BLANK",
+    "CONTROL",
+    "REPEAT_1",
+    "REPEAT_2",
+    "SPARE_1",
+    "SPARE_2",
+    "SPARE_3"
+  ],
+  "reagents": [
+    "sample",
+    "standard_phosphopeptide",
+    "FeNTA_beads",
+    "binding_wash",
+    "elution",
+    "MS_water",
+    "formic_acid_0p1",
+    "control"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "render_passed": true,
+  "physics_steps": 140,
+  "numbered_equipment_count": 18,
+  "capabilities_assumed": true,
+  "action_execution_validated": false,
+  "robot_joint_positions_finite": true,
+  "joint_positions": [
+    -8.632600710656302e-12,
+    -0.5999820232391357,
+    3.2802593974423644e-11,
+    -2.200005531311035,
+    -3.548628768612616e-08,
+    1.600000023841858,
+    0.7799999713897705,
+    0.039999984204769135,
+    0.039999980479478836
+  ],
+  "full_experiment_executed": false
+}

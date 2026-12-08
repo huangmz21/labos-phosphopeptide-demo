@@ -1,0 +1,557 @@
+{
+  "version": "0.2",
+  "operating_mode": "visual_layout_with_assumed_capabilities",
+  "numbered_equipment_count": 18,
+  "source": "PDF pp10-13,15-17",
+  "robot": "LabUtopia assets/robots/Franka.usd",
+  "background": "LabUtopia lab_001",
+  "assets": [
+    {
+      "name": "magnetic_separator",
+      "role": "magnetic_separation",
+      "position_m": [
+        0.05,
+        -0.18,
+        0.79
+      ],
+      "dimensions_m": [
+        0.18,
+        0.1,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "01",
+      "title": "16\u4f4d\u78c1\u529b\u67b6",
+      "sop_stages": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/magnetic_separator_front_number_plate",
+        "/World/OMICS001/magnetic_separator_top_number_plate"
+      ]
+    },
+    {
+      "name": "pipette_dock",
+      "role": "pipetting",
+      "position_m": [
+        0.43,
+        -0.11,
+        0.79
+      ],
+      "dimensions_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "02",
+      "title": "\u7535\u5b50\u79fb\u6db2\u5668\u4e0e\u505c\u9760\u5ea7",
+      "sop_stages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/pipette_dock_front_number_plate",
+        "/World/OMICS001/pipette_dock_top_number_plate"
+      ]
+    },
+    {
+      "name": "tip_rack",
+      "role": "fresh_tips",
+      "position_m": [
+        0.3,
+        -0.28,
+        0.79
+      ],
+      "dimensions_m": [
+        0.14,
+        0.09,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "03",
+      "title": "\u666e\u901a\u4e0e\u5bbd\u53e3\u67aa\u5934\u67b6",
+      "sop_stages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/tip_rack_front_number_plate",
+        "/World/OMICS001/tip_rack_top_number_plate"
+      ]
+    },
+    {
+      "name": "fraction_rack",
+      "role": "fraction_collection",
+      "position_m": [
+        0.16,
+        0.015,
+        0.785
+      ],
+      "dimensions_m": [
+        0.24,
+        0.09,
+        0.05
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "04",
+      "title": "16\u4f4d\u5206\u6bb5\u6536\u96c6\u7ba1\u67b6",
+      "sop_stages": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/fraction_rack_front_number_plate",
+        "/World/OMICS001/fraction_rack_top_number_plate"
+      ]
+    },
+    {
+      "name": "reagent_rack",
+      "role": "reagent_storage",
+      "position_m": [
+        -0.14,
+        0.25,
+        0.78
+      ],
+      "dimensions_m": [
+        0.22,
+        0.14,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "05",
+      "title": "\u6837\u54c1\u3001\u78c1\u73e0\u4e0e\u516d\u7c7b\u8bd5\u5242\u533a",
+      "sop_stages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        13
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/reagent_rack_front_number_plate",
+        "/World/OMICS001/reagent_rack_top_number_plate"
+      ]
+    },
+    {
+      "name": "mixer",
+      "role": "vortex_mixing",
+      "position_m": [
+        0.22,
+        0.27,
+        0.81
+      ],
+      "dimensions_m": [
+        0.17,
+        0.16,
+        0.1
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "06",
+      "title": "\u6da1\u65cb\u6df7\u5300\u5668",
+      "sop_stages": [
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/mixer_front_number_plate",
+        "/World/OMICS001/mixer_top_number_plate"
+      ]
+    },
+    {
+      "name": "liquid_waste",
+      "role": "liquid_waste",
+      "position_m": [
+        0.52,
+        0.08,
+        0.81
+      ],
+      "dimensions_m": [
+        0.085,
+        0.1,
+        0.1
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "16",
+      "title": "\u5e9f\u6db2\u6536\u96c6\u74f6",
+      "sop_stages": [
+        3,
+        4
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/liquid_waste_front_number_plate",
+        "/World/OMICS001/liquid_waste_top_number_plate"
+      ]
+    },
+    {
+      "name": "tip_waste",
+      "role": "used_tips",
+      "position_m": [
+        0.48,
+        0.3,
+        0.82
+      ],
+      "dimensions_m": [
+        0.12,
+        0.13,
+        0.12
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "17",
+      "title": "\u5e9f\u67aa\u5934\u6536\u96c6\u76d2",
+      "sop_stages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/tip_waste_front_number_plate",
+        "/World/OMICS001/tip_waste_top_number_plate"
+      ]
+    },
+    {
+      "name": "speedvac",
+      "role": "vacuum_drying",
+      "position_m": [
+        0.94,
+        0.25,
+        0.9
+      ],
+      "dimensions_m": [
+        0.36,
+        0.38,
+        0.28
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "07",
+      "title": "SpeedVac \u771f\u7a7a\u79bb\u5fc3\u6d53\u7f29\u4eea",
+      "sop_stages": [
+        2,
+        12
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/speedvac_front_number_plate",
+        "/World/OMICS001/speedvac_top_number_plate"
+      ]
+    },
+    {
+      "name": "vacuum_pump",
+      "role": "vacuum_supply",
+      "position_m": [
+        1.3,
+        0.25,
+        0.85
+      ],
+      "dimensions_m": [
+        0.23,
+        0.3,
+        0.18
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "08",
+      "title": "\u914d\u5957\u771f\u7a7a\u6cf5",
+      "sop_stages": [
+        2,
+        12
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/vacuum_pump_front_number_plate",
+        "/World/OMICS001/vacuum_pump_top_number_plate"
+      ]
+    },
+    {
+      "name": "cold_trap",
+      "role": "solvent_capture",
+      "position_m": [
+        1.58,
+        0.25,
+        0.885
+      ],
+      "dimensions_m": [
+        0.24,
+        0.3,
+        0.25
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "09",
+      "title": "\u51b7\u9631\u4e0e\u51b7\u51dd\u6355\u96c6\u88c5\u7f6e",
+      "sop_stages": [
+        2,
+        12
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/cold_trap_front_number_plate",
+        "/World/OMICS001/cold_trap_top_number_plate"
+      ]
+    },
+    {
+      "name": "microcentrifuge",
+      "role": "centrifugation",
+      "position_m": [
+        1.99,
+        0.25,
+        0.89
+      ],
+      "dimensions_m": [
+        0.34,
+        0.36,
+        0.26
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "10",
+      "title": "\u5fae\u91cf\u79bb\u5fc3\u673a\u4e0e\u5e73\u8861\u7ba1",
+      "sop_stages": [
+        11
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/microcentrifuge_front_number_plate",
+        "/World/OMICS001/microcentrifuge_top_number_plate"
+      ]
+    },
+    {
+      "name": "end_over_end_rotator",
+      "role": "end_over_end_mixing",
+      "position_m": [
+        0.95,
+        -0.27,
+        0.81
+      ],
+      "dimensions_m": [
+        0.32,
+        0.24,
+        0.1
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "11",
+      "title": "\u7aef\u5bf9\u7aef\u65cb\u8f6c\u6df7\u5300\u5668",
+      "sop_stages": [
+        6
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/end_over_end_rotator_front_number_plate",
+        "/World/OMICS001/end_over_end_rotator_top_number_plate"
+      ]
+    },
+    {
+      "name": "c18_cleanup",
+      "role": "C18_cleanup",
+      "position_m": [
+        1.35,
+        -0.27,
+        0.79
+      ],
+      "dimensions_m": [
+        0.2,
+        0.19,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "12",
+      "title": "C18 \u67aa\u5934\u4e0e\u6355\u96c6\u67f1\u8017\u6750\u7ad9",
+      "sop_stages": [
+        11
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/c18_cleanup_front_number_plate",
+        "/World/OMICS001/c18_cleanup_top_number_plate"
+      ]
+    },
+    {
+      "name": "lcms_vial_rack",
+      "role": "LCMS_sample_handoff",
+      "position_m": [
+        1.64,
+        -0.27,
+        0.79
+      ],
+      "dimensions_m": [
+        0.2,
+        0.19,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "13",
+      "title": "\u8fdb\u6837\u74f6\u3001\u5185\u63d2\u7ba1\u4e0e\u4ea4\u63a5\u67b6",
+      "sop_stages": [
+        13
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/lcms_vial_rack_front_number_plate",
+        "/World/OMICS001/lcms_vial_rack_top_number_plate"
+      ]
+    },
+    {
+      "name": "analysis_terminal",
+      "role": "analysis_and_timing",
+      "position_m": [
+        1.99,
+        -0.27,
+        0.78
+      ],
+      "dimensions_m": [
+        0.27,
+        0.2,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "15",
+      "title": "\u5206\u6790\u5de5\u4f5c\u7ad9\u4e0e\u8ba1\u65f6\u663e\u793a",
+      "sop_stages": [
+        1,
+        6,
+        10,
+        14
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/analysis_terminal_front_number_plate",
+        "/World/OMICS001/analysis_terminal_top_number_plate"
+      ]
+    },
+    {
+      "name": "LCMS_external_handoff",
+      "role": "LCMS_analysis_assumed",
+      "position_m": [
+        2.66,
+        0.18,
+        1.075
+      ],
+      "dimensions_m": [
+        0.48,
+        0.5,
+        0.63
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "14",
+      "title": "LC\u2013MS/MS \u4e0e\u81ea\u52a8\u8fdb\u6837\u5668",
+      "sop_stages": [
+        13,
+        14
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/LCMS_external_handoff_front_number_plate",
+        "/World/OMICS001/LCMS_external_handoff_top_number_plate"
+      ]
+    },
+    {
+      "name": "barcode_station",
+      "role": "sample_tracking",
+      "position_m": [
+        -0.18,
+        -0.32,
+        0.785
+      ],
+      "dimensions_m": [
+        0.16,
+        0.13,
+        0.05
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "18",
+      "title": "\u6837\u54c1\u6761\u7801\u626b\u63cf\u4e0e\u6807\u7b7e\u7ad9",
+      "sop_stages": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/OMICS001/barcode_station_front_number_plate",
+        "/World/OMICS001/barcode_station_top_number_plate"
+      ]
+    }
+  ],
+  "limits": [
+    "Layout prototype; tubes have hollow static collision meshes, not movable graspable bodies",
+    "No validated grasp/insertion/IK trajectory yet",
+    "No fluid dynamics or molecular binding solver",
+    "LC-MS is an external interface, not simulated chemistry"
+  ]
+}

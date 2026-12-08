@@ -1,0 +1,62 @@
+[
+  {
+    "station": "magnetic_separator",
+    "approach_position_m": [
+      0.05,
+      -0.18,
+      0.98
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  },
+  {
+    "station": "pipette_dock",
+    "approach_position_m": [
+      0.43,
+      -0.11,
+      0.98
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  },
+  {
+    "station": "tip_rack",
+    "approach_position_m": [
+      0.3,
+      -0.28,
+      0.98
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  },
+  {
+    "station": "fraction_rack",
+    "approach_position_m": [
+      0.16,
+      0.015,
+      0.97
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  },
+  {
+    "station": "reagent_rack",
+    "approach_position_m": [
+      -0.14,
+      0.25,
+      0.96
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  },
+  {
+    "station": "mixer",
+    "approach_position_m": [
+      0.22,
+      0.27,
+      1.02
+    ],
+    "position_only_ik": true,
+    "collision_free_verified": false
+  }
+]

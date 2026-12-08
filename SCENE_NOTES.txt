@@ -1,0 +1,40 @@
+OMICS-001 / Scene v0.2 / 2026-12-08
+
+Scope: complete equipment EXTERIORS for Fe–NTA magnetic phosphopeptide enrichment.
+User explicitly assumes operations are possible for layout and LabOS planning.
+No actual instrument actuation, liquid/bead chemistry, spectra or LabOS integration is claimed.
+
+18 equipment proxies with stable IDs 01–18. Both front and top plaques are actual
+USD cube geometry with seven-segment digits, not screenshot overlays. Each equipment
+prim has labos:equipmentNumber and labos:capabilityAssumption metadata.
+See equipment_legend.json for Chinese names, stable USD paths and SOP stage mapping.
+
+Main bench: Franka, magnetic separator, pipette, tips, 16-position fraction rack,
+eight named reagent containers, vortex mixer, separate liquid/tip waste and barcode reader.
+Auxiliary bench: SpeedVac, vacuum pump, cold trap with hose geometry, microcentrifuge,
+end-over-end rotator, C18 cleanup consumables, injection vials and analysis terminal.
+Analysis bench: LC–MS exterior and autosampler exterior.
+
+All new models are approximate parameterized proxies, NOT manufacturer CAD.
+Dimensions are layout assumptions in metres. The auxiliary stations have NOT been
+validated reachable by the fixed Franka; this is a scene/planning prototype.
+Original LabUtopia lab_001 background and articulated Franka are reused.
+Static tube geometry and caps represent closed samples; objects are not graspable
+articulated instruments. Inter-device hoses and screens are visual representations.
+The monitor plot is a decorative schematic, NOT a measured or simulated spectrum.
+
+The 16 fraction slots are INPUT, FT, W1, W2, W3, W4, E1, E2, POOL, BLANK,
+CONTROL, REPEAT_1, REPEAT_2 and SPARE_1–3. See sample_slots.json.
+Reagents: input sample, standard phosphopeptide, FeNTA beads, binding/wash,
+elution, MS water, 0.1% formic acid and control.
+
+Evidence: three Isaac Sim rendered views, finite robot joints after 140 physics steps,
+numbered asset manifest and USD stage. Position-only IK covers only six unchanged
+main-bench approach locations, not all new equipment or collision-free trajectories.
+No full experimental rollout is executed. protocol.py remains an independent synthetic
+software example, not a chemistry simulator or a validated recovery model.
+
+Reference for equipment requirements:
+https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0025826_2162753_HighSelectFeNTAMagPhosphoEnrich_UG.pdf
+MAN0025826 A.0, manual Fe–NTA magnetic tube workflow.
+Project SOP PDF pp10–13 and 15–17 informs spike-in / fraction-loss research extensions.
