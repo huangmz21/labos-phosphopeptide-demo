@@ -1,0 +1,17 @@
+{
+  "render_passed": true,
+  "physics_steps": 340,
+  "robot_joint_positions_finite": true,
+  "numbered_equipment_count": 21,
+  "position_only_ik_solved": 8,
+  "position_only_ik_total": 8,
+  "device_state_checks": [
+    "start_rejected_without_rotor_cover_and_closed_lid",
+    "open_rejected_while_running",
+    "configured_3000g_120s_semantic_cycle_completed"
+  ],
+  "specific_consumable_fit_verified": false,
+  "physical_action_validated": false,
+  "full_experiment_executed": false,
+  "franka_motion_in_video": false
+}

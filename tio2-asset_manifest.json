@@ -1,0 +1,748 @@
+{
+  "version": "0.4-tio2",
+  "route": "A32993_TiO2_spin_tip",
+  "operating_mode": "geometric_and_semantic_twin_with_assumed_operations",
+  "manufacturer_cad_imported": false,
+  "products": {
+    "kit": {
+      "manufacturer": "Thermo Scientific",
+      "model": "High-Select TiO2 Phosphopeptide Enrichment Kit",
+      "catalog": "A32993",
+      "source": "https://www.thermofisher.com/order/catalog/product/A32993",
+      "manual": "https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016054_TiO2_PhosphopeptideEnrichmentKit_PI.pdf",
+      "selection": "commercial documented research kit already used by project SOP",
+      "cad_status": "No public manufacturer STEP/STP/IGES found in checked product page/manual and targeted search",
+      "geometry_source": "parametric reconstruction; dimensional assumptions, not manufacturer CAD"
+    },
+    "tube": {
+      "manufacturer": "Thermo Scientific Pierce",
+      "catalog": "88379",
+      "nominal_volume_ml": 2,
+      "source": "https://www.thermofisher.com/order/catalog/product/88379",
+      "cad_status": "No public manufacturer CAD or dimensional drawing found",
+      "assumed_outer_diameter_mm": 11,
+      "assumed_body_height_mm": 40,
+      "geometry_source": "nominal-capacity proxy; not verified fit"
+    },
+    "centrifuge": {
+      "manufacturer": "Eppendorf",
+      "model": "5425 R",
+      "width_depth_height_mm": [
+        290,
+        480,
+        260
+      ],
+      "source": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf",
+      "source_section": "9.3 Weight/dimensions; 10.2 rotor",
+      "cad_status": "No public manufacturer STEP/STP found; third-party paid models excluded",
+      "geometry_source": "manufacturer external envelope; internal/lid geometry approximated"
+    },
+    "rotor": {
+      "manufacturer": "Eppendorf",
+      "model": "FA-18x2-Kit",
+      "catalog": "5495508007",
+      "rotor_lid_catalog": "5495509003",
+      "positions": 18,
+      "reference_tube_diameter_mm": 11,
+      "max_radius_mm": 73,
+      "max_load_per_position_g": 3.75,
+      "source": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf",
+      "source_sections": [
+        "5.4.5 / spin-column loading",
+        "10.2"
+      ],
+      "rotor_lid_required_for_spin_columns": true,
+      "cad_status": "No public manufacturer CAD found",
+      "geometry_source": "18-place topology and tube diameter per manual; fixed angle and internals are estimates",
+      "specific_A32993_assembly_compatibility": "not physically verified"
+    },
+    "spin_tip_geometry": {
+      "height_mm": 33,
+      "top_outer_diameter_mm": 7,
+      "flange_diameter_mm": 8.6,
+      "source": "design assumption; A32993 function/form only; not calibrated geometry"
+    },
+    "adapter_geometry": {
+      "outer_diameter_mm": 13.6,
+      "bore_diameter_mm": 7.6,
+      "height_mm": 3.5,
+      "source": "design assumption; ring topology follows manual assembly; original manufacturer dimensions unavailable"
+    },
+    "reference_review_date": "2026-12-08",
+    "digital_twin_level": "layout + semantic device state, not calibrated physical/chemical twin",
+    "cad_queries": [
+      "site.thermofisher.com A32993 CAD STEP dimensions",
+      "site.eppendorf.com 5425 R CAD STEP 3D",
+      "site.thermofisher.com 88379 dimensional drawing"
+    ],
+    "not_claimed": [
+      "sales ranking / market share",
+      "purchased hardware",
+      "manufacturer CAD imported",
+      "exact consumable/rotor fit",
+      "validated robot execution",
+      "measured enrichment efficiency"
+    ]
+  },
+  "robot": "LabUtopia Franka",
+  "assets": [
+    {
+      "name": "pipette_dock",
+      "role": "pipetting",
+      "position_m": [
+        -0.02,
+        -0.35,
+        0.79
+      ],
+      "dimensions_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "02",
+      "title": "移液器与停靠座",
+      "sop_stages": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/pipette_dock_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "tip_rack",
+      "role": "fresh_pipette_tips",
+      "position_m": [
+        0.15,
+        -0.4,
+        0.79
+      ],
+      "dimensions_m": [
+        0.14,
+        0.09,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "03",
+      "title": "普通移液枪头架",
+      "sop_stages": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/tip_rack_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "fraction_rack",
+      "role": "optional_fraction_tracking",
+      "position_m": [
+        -0.1,
+        0.28,
+        0.785
+      ],
+      "dimensions_m": [
+        0.23,
+        0.08,
+        0.05
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "04",
+      "title": "研究分段管架（可选）",
+      "sop_stages": [
+        "T06",
+        "T07",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/fraction_rack_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "reagent_rack",
+      "role": "tio2_reagents",
+      "position_m": [
+        -0.34,
+        0.42,
+        0.78
+      ],
+      "dimensions_m": [
+        0.25,
+        0.14,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "05",
+      "title": "TiO₂ 专用缓冲液与样品",
+      "sop_stages": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T07",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/reagent_rack_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "mixer",
+      "role": "sample_resuspension",
+      "position_m": [
+        -0.03,
+        0.46,
+        0.81
+      ],
+      "dimensions_m": [
+        0.17,
+        0.16,
+        0.1
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "06",
+      "title": "涡旋混匀器",
+      "sop_stages": [
+        "T02",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/mixer_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "column_station",
+      "role": "spin_tip_assembly",
+      "position_m": [
+        0.15,
+        -0.16,
+        0.78
+      ],
+      "dimensions_m": [
+        0.22,
+        0.16,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "19",
+      "title": "TiO₂ 过柱装配与加液工位",
+      "sop_stages": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/column_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "adapter_station",
+      "role": "adapter_stock",
+      "position_m": [
+        0.38,
+        -0.4,
+        0.78
+      ],
+      "dimensions_m": [
+        0.15,
+        0.09,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "20",
+      "title": "备用柱适配器与 Spin Tip",
+      "sop_stages": [
+        "T01",
+        "T03"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/adapter_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "collection_station",
+      "role": "receiving_tube_docks",
+      "position_m": [
+        -0.06,
+        0.06,
+        0.78
+      ],
+      "dimensions_m": [
+        0.22,
+        0.16,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "21",
+      "title": "A/B/C 低吸附收集管与配平位",
+      "sop_stages": [
+        "T01",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/collection_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "blot_station",
+      "role": "blot_excess_liquid",
+      "position_m": [
+        0.43,
+        -0.19,
+        0.78
+      ],
+      "dimensions_m": [
+        0.13,
+        0.13,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "22",
+      "title": "干净实验室纸与柱底去液位",
+      "sop_stages": [
+        "T09"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/blot_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "ph_strip_station",
+      "role": "optional_pH_check",
+      "position_m": [
+        -0.19,
+        -0.4,
+        0.775
+      ],
+      "dimensions_m": [
+        0.11,
+        0.1,
+        0.03
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "23",
+      "title": "pH 试纸（可选）",
+      "sop_stages": [
+        "T02"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/ph_strip_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "barcode_station",
+      "role": "sample_tracking",
+      "position_m": [
+        -0.42,
+        -0.33,
+        0.785
+      ],
+      "dimensions_m": [
+        0.16,
+        0.13,
+        0.05
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "18",
+      "title": "样品条码扫描站",
+      "sop_stages": [
+        "T01",
+        "T05",
+        "T06",
+        "T09",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/barcode_station_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "microcentrifuge",
+      "role": "spin_column_centrifugation",
+      "position_m": [
+        0.4,
+        0.25,
+        0.89
+      ],
+      "dimensions_m": [
+        0.29,
+        0.48,
+        0.26
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "10",
+      "title": "Eppendorf 5425 R / FA-18×2-Kit",
+      "sop_stages": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T10"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/microcentrifuge_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false,
+      "reference_model": "Eppendorf 5425 R",
+      "manufacturer_envelope_verified": true,
+      "internal_dimensions_verified": false,
+      "rotor": "FA-18x2-Kit 5495508007"
+    },
+    {
+      "name": "rotor_cover_dock",
+      "role": "rotor_cover_and_balance",
+      "position_m": [
+        -0.38,
+        -0.5,
+        0.78
+      ],
+      "dimensions_m": [
+        0.19,
+        0.19,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "24",
+      "title": "转子盖停放座与配平核对",
+      "sop_stages": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T10"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/rotor_cover_dock_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "speedvac",
+      "role": "immediate_eluate_drying",
+      "position_m": [
+        1.12,
+        0.25,
+        0.9
+      ],
+      "dimensions_m": [
+        0.36,
+        0.38,
+        0.28
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "07",
+      "title": "SpeedVac 浓缩仪（通用外观）",
+      "sop_stages": [
+        "T11"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/speedvac_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "vacuum_pump",
+      "role": "vacuum_supply",
+      "position_m": [
+        1.48,
+        0.25,
+        0.85
+      ],
+      "dimensions_m": [
+        0.23,
+        0.3,
+        0.18
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "08",
+      "title": "真空泵",
+      "sop_stages": [
+        "T11"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/vacuum_pump_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "cold_trap",
+      "role": "solvent_capture",
+      "position_m": [
+        1.76,
+        0.25,
+        0.885
+      ],
+      "dimensions_m": [
+        0.24,
+        0.3,
+        0.25
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "09",
+      "title": "冷阱",
+      "sop_stages": [
+        "T11"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/cold_trap_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "liquid_waste",
+      "role": "liquid_waste",
+      "position_m": [
+        1.1,
+        -0.25,
+        0.84
+      ],
+      "dimensions_m": [
+        0.14,
+        0.16,
+        0.16
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "16",
+      "title": "预处理与洗涤废液",
+      "sop_stages": [
+        "T04",
+        "T07",
+        "T08"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/liquid_waste_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "tip_waste",
+      "role": "consumable_waste",
+      "position_m": [
+        1.35,
+        -0.25,
+        0.82
+      ],
+      "dimensions_m": [
+        0.16,
+        0.16,
+        0.12
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "17",
+      "title": "废枪头与废弃柱耗材盒",
+      "sop_stages": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/tip_waste_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "lcms_vial_rack",
+      "role": "LCMS_handoff",
+      "position_m": [
+        1.67,
+        -0.25,
+        0.79
+      ],
+      "dimensions_m": [
+        0.2,
+        0.19,
+        0.06
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "13",
+      "title": "进样瓶与内插管架",
+      "sop_stages": [
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/lcms_vial_rack_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "LCMS_external_handoff",
+      "role": "LCMS_external_analysis",
+      "position_m": [
+        2.4,
+        0.18,
+        1.075
+      ],
+      "dimensions_m": [
+        0.48,
+        0.5,
+        0.63
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "14",
+      "title": "LC–MS/MS 与自动进样器",
+      "sop_stages": [
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/LCMS_external_handoff_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    },
+    {
+      "name": "analysis_terminal",
+      "role": "state_and_analysis",
+      "position_m": [
+        0.68,
+        0.48,
+        0.78
+      ],
+      "dimensions_m": [
+        0.22,
+        0.18,
+        0.04
+      ],
+      "fidelity": "approximate proxy; dimensions are design assumptions",
+      "physical_actuation_validated": false,
+      "number": "15",
+      "title": "状态与分析终端",
+      "sop_stages": [
+        "T01",
+        "T11",
+        "T12"
+      ],
+      "capability_assumption": "assumed_available_for_planning",
+      "label_prims": [
+        "/World/TIO2/analysis_terminal_front_number_plate"
+      ],
+      "route": "TiO2_A32993",
+      "manufacturer_cad_imported": false
+    }
+  ],
+  "removed_from_active_route": [
+    "magnetic_separator",
+    "FeNTA_beads",
+    "end_over_end_rotator",
+    "C18_cleanup"
+  ],
+  "limitations": [
+    "Exact Spin Tip / adaptor / 88379 fit has not been measured",
+    "Only centrifuge external dimensions and rotor topology are sourced",
+    "No actual robot grasp, pipetting or contact rollout",
+    "No fluid dynamics, adsorption or recovery calculation",
+    "Scripted device demo is not calibrated centrifugation dynamics"
+  ]
+}

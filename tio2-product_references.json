@@ -1,0 +1,81 @@
+{
+  "kit": {
+    "manufacturer": "Thermo Scientific",
+    "model": "High-Select TiO2 Phosphopeptide Enrichment Kit",
+    "catalog": "A32993",
+    "source": "https://www.thermofisher.com/order/catalog/product/A32993",
+    "manual": "https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016054_TiO2_PhosphopeptideEnrichmentKit_PI.pdf",
+    "selection": "commercial documented research kit already used by project SOP",
+    "cad_status": "No public manufacturer STEP/STP/IGES found in checked product page/manual and targeted search",
+    "geometry_source": "parametric reconstruction; dimensional assumptions, not manufacturer CAD"
+  },
+  "tube": {
+    "manufacturer": "Thermo Scientific Pierce",
+    "catalog": "88379",
+    "nominal_volume_ml": 2,
+    "source": "https://www.thermofisher.com/order/catalog/product/88379",
+    "cad_status": "No public manufacturer CAD or dimensional drawing found",
+    "assumed_outer_diameter_mm": 11,
+    "assumed_body_height_mm": 40,
+    "geometry_source": "nominal-capacity proxy; not verified fit"
+  },
+  "centrifuge": {
+    "manufacturer": "Eppendorf",
+    "model": "5425 R",
+    "width_depth_height_mm": [
+      290,
+      480,
+      260
+    ],
+    "source": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf",
+    "source_section": "9.3 Weight/dimensions; 10.2 rotor",
+    "cad_status": "No public manufacturer STEP/STP found; third-party paid models excluded",
+    "geometry_source": "manufacturer external envelope; internal/lid geometry approximated"
+  },
+  "rotor": {
+    "manufacturer": "Eppendorf",
+    "model": "FA-18x2-Kit",
+    "catalog": "5495508007",
+    "rotor_lid_catalog": "5495509003",
+    "positions": 18,
+    "reference_tube_diameter_mm": 11,
+    "max_radius_mm": 73,
+    "max_load_per_position_g": 3.75,
+    "source": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf",
+    "source_sections": [
+      "5.4.5 / spin-column loading",
+      "10.2"
+    ],
+    "rotor_lid_required_for_spin_columns": true,
+    "cad_status": "No public manufacturer CAD found",
+    "geometry_source": "18-place topology and tube diameter per manual; fixed angle and internals are estimates",
+    "specific_A32993_assembly_compatibility": "not physically verified"
+  },
+  "spin_tip_geometry": {
+    "height_mm": 33,
+    "top_outer_diameter_mm": 7,
+    "flange_diameter_mm": 8.6,
+    "source": "design assumption; A32993 function/form only; not calibrated geometry"
+  },
+  "adapter_geometry": {
+    "outer_diameter_mm": 13.6,
+    "bore_diameter_mm": 7.6,
+    "height_mm": 3.5,
+    "source": "design assumption; ring topology follows manual assembly; original manufacturer dimensions unavailable"
+  },
+  "reference_review_date": "2026-12-08",
+  "digital_twin_level": "layout + semantic device state, not calibrated physical/chemical twin",
+  "cad_queries": [
+    "site.thermofisher.com A32993 CAD STEP dimensions",
+    "site.eppendorf.com 5425 R CAD STEP 3D",
+    "site.thermofisher.com 88379 dimensional drawing"
+  ],
+  "not_claimed": [
+    "sales ranking / market share",
+    "purchased hardware",
+    "manufacturer CAD imported",
+    "exact consumable/rotor fit",
+    "validated robot execution",
+    "measured enrichment efficiency"
+  ]
+}

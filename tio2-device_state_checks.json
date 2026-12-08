@@ -1,0 +1,14 @@
+{
+  "passed": [
+    "missing covers",
+    "unpaired load",
+    "overweight",
+    "unequal load",
+    "open enclosure",
+    "opening while running",
+    "early completion",
+    "3000g/120s complete",
+    "1000g/300s complete"
+  ],
+  "scope": "semantic interlocks only, not physical execution"
+}

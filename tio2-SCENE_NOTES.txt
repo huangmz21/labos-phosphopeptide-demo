@@ -1,0 +1,78 @@
+LabOS / TiO2 spin-column digital twin v0.4
+Reference review: 2026-12-08
+
+Selected simulation references (not a purchase order):
+- Thermo Scientific High-Select TiO2 kit A32993: Spin Tip + column adaptor.
+- Thermo Scientific Pierce 88379: nominal 2 mL low-protein-binding collection tube.
+- Eppendorf 5425 R centrifuge + FA-18x2-Kit rotor 5495508007,
+  rotor cover 5495509003. Generic spin-column support is documented;
+  exact A32993 assembly fit in this rotor has NOT been physically confirmed.
+
+CAD audit:
+No public manufacturer STEP/STP/IGES was found for these selected products in
+checked manufacturer product/download pages, manuals and targeted searches.
+Third-party paid 5425 models were found but NOT purchased/imported or treated as
+manufacturer CAD. All new assets are authored parametric USD geometry.
+5425 R external envelope is 290 x 480 x 260 mm from manufacturer section 9.3.
+18 rotor positions, nominal 11 mm tube interface, 73 mm maximum radius and
+3.75 g per-position maximum load come from the rotor manual. Internal geometry,
+35 degree holder tilt, lid hinge, tube profile and Spin Tip/adaptor dimensions
+are design estimates. See product_references.json for field-level provenance.
+
+Scene:
+- LabUtopia background and articulated Franka are retained.
+- Magnetic separator, bead stock, end-over-end rotator and C18 cleanup station
+  are removed from this active route. Old Fe-NTA scene remains separately saved.
+- IDs 19/20: assembled columns, spare Spin Tips and adaptors.
+- ID 21: A/B/C low-binding tube docks; A1 is the working assembly at ID19,
+  A3/A4 are spare preprocessing receivers, B1/B2 receive reload flowthrough,
+  C1/C2 receive combined eluate. Optional fraction rack uses T-specific identities.
+- ID22: tissue and column-bottom blotting target. ID23: optional pH strips.
+- ID24: removable rotor-cover parking dock. Actual spin-column use requires
+  the rotor cover as well as the centrifuge enclosure lid (manual section 5.4.5).
+- Hollow tube and column meshes, separate adaptor, bed marker, 18 fixed-angle
+  rotor sleeves, movable enclosure lid and removable rotor cover are modeled.
+- Stable sample IDs and grasp/dispense/insert/blot target frames are exported.
+
+Twin fidelity:
+This is a geometric and semantic planning twin with assumed operations, NOT a
+calibrated physical/chemical twin. No binding efficiency, liquid dynamics,
+measured recovery, real pipetting, full-pose collision-free plan, or complete
+robot workflow is claimed. Tube/column proxies are static or script-positioned;
+there is no implemented robot grasp controller. The equipment demo shows
+scripted lid and rotor motion; Franka does not perform those operations.
+The animation compresses the configured 120 s semantic cycle and displays a
+slow rotor motion; displayed rotation does NOT reproduce 3,000 g dynamics.
+No liquid transfer or full enrichment workflow is executed in the demo.
+
+Runtime on 4090_wuwen_GD5:
+/mnt/labos_sim/LabUtopia/build_tio2.py
+/mnt/labos_sim/LabUtopia/labos_tio2/scene.usda
+/mnt/labos_sim/LabUtopia/labos_tio2/spin_column_assembly.usda (standalone reusable proxy)
+/mnt/labos_sim/LabUtopia/labos_tio2/tio2_device.py (semantic interlock model)
+/mnt/labos_sim/LabUtopia/labos_tio2/interaction_ports.json
+/mnt/labos_sim/LabUtopia/labos_tio2/product_references.json
+/mnt/labos_sim/current_scene.txt identifies the active scene.
+Absolute LabUtopia references in scene.usda require the deployed asset tree.
+
+Independent validation outputs:
+scene_validation.json — runtime/render results and limits
+reachability.json — position-only IK, no full-pose/contact/path guarantee
+device_state_checks.json — semantic interlock checks, not hardware certification
+
+Primary sources:
+https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016054_TiO2_PhosphopeptideEnrichmentKit_PI.pdf
+https://www.thermofisher.com/order/catalog/product/A32993
+https://www.thermofisher.com/order/catalog/product/88379
+https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf
+https://www.eppendorf.com/product-media/doc/en_us/948295/Centrifugation_Brochure_Centrifuge-5425-R.pdf
+
+Load existing export (no rebuild):
+  cd /mnt/labos_sim/LabUtopia/labos_tio2
+  ./view_scene.sh --steps 120
+  ./view_scene.sh --gui --steps 0  # GUI requires a functioning host display
+  ./run_scene.sh                  # rebuild + render + scripted demo
+
+Static handoff only: fixed-base Franka does not reach all auxiliary benches.
+Primary manipulation proxies have operation frames, but no grasp controller.
+The published webpage uses rendered images/video, not a live Isaac Sim stream.

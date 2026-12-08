@@ -1,0 +1,401 @@
+{
+  "ports": [
+    {
+      "prim_path": "/World/TIO2/Fractions/INPUT/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/INPUT/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TFT/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TFT/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW1/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW1/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW2/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW2/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW3/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW3/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW4/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW4/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW5/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TW5/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TE/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Fractions/TE/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A1_column/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A1_column/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A1_column/ColumnInlet",
+      "role": "column_top_dispense"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A1_column/AdapterGrasp",
+      "role": "assembly_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A2_column/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A2_column/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A2_column/ColumnInlet",
+      "role": "column_top_dispense"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A2_column/AdapterGrasp",
+      "role": "assembly_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A3/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A3/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A4/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/A4/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/B1/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/B1/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/B2/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/B2/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/C1/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/C1/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/C2/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/Samples/C2/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/blot_station_target/ContactFrame",
+      "role": "column_bottom_blot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_02/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_03/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_04/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_05/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_06/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_07/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_08/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_09/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_11/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_12/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_13/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_14/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_15/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_16/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_17/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_18/InsertFrame",
+      "role": "spin_column_rotor_slot"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/loaded/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/loaded/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/loaded/ColumnInlet",
+      "role": "column_top_dispense"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/loaded/AdapterGrasp",
+      "role": "assembly_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/loaded/GraspFrame",
+      "role": "tube_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/loaded/MouthFrame",
+      "role": "pipette_target"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/loaded/ColumnInlet",
+      "role": "column_top_dispense"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/loaded/AdapterGrasp",
+      "role": "assembly_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/RotorCover/GraspFrame",
+      "role": "rotor_cover_grasp"
+    },
+    {
+      "prim_path": "/World/TIO2/CentrifugeLid/HandleFrame",
+      "role": "lid_handle"
+    },
+    {
+      "prim_path": "/World/TIO2/centrifuge_targets/PanelFrame",
+      "role": "instrument_control"
+    },
+    {
+      "prim_path": "/World/TIO2/centrifuge_targets/LoadApproach",
+      "role": "rotor_loading_approach"
+    }
+  ],
+  "rotor_slots": [
+    {
+      "slot": 1,
+      "opposite_slot": 10,
+      "path": "/World/TIO2/CentrifugeRotor/slot_01",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 2,
+      "opposite_slot": 11,
+      "path": "/World/TIO2/CentrifugeRotor/slot_02",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 3,
+      "opposite_slot": 12,
+      "path": "/World/TIO2/CentrifugeRotor/slot_03",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 4,
+      "opposite_slot": 13,
+      "path": "/World/TIO2/CentrifugeRotor/slot_04",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 5,
+      "opposite_slot": 14,
+      "path": "/World/TIO2/CentrifugeRotor/slot_05",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 6,
+      "opposite_slot": 15,
+      "path": "/World/TIO2/CentrifugeRotor/slot_06",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 7,
+      "opposite_slot": 16,
+      "path": "/World/TIO2/CentrifugeRotor/slot_07",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 8,
+      "opposite_slot": 17,
+      "path": "/World/TIO2/CentrifugeRotor/slot_08",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 9,
+      "opposite_slot": 18,
+      "path": "/World/TIO2/CentrifugeRotor/slot_09",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 10,
+      "opposite_slot": 1,
+      "path": "/World/TIO2/CentrifugeRotor/slot_10",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 11,
+      "opposite_slot": 2,
+      "path": "/World/TIO2/CentrifugeRotor/slot_11",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 12,
+      "opposite_slot": 3,
+      "path": "/World/TIO2/CentrifugeRotor/slot_12",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 13,
+      "opposite_slot": 4,
+      "path": "/World/TIO2/CentrifugeRotor/slot_13",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 14,
+      "opposite_slot": 5,
+      "path": "/World/TIO2/CentrifugeRotor/slot_14",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 15,
+      "opposite_slot": 6,
+      "path": "/World/TIO2/CentrifugeRotor/slot_15",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 16,
+      "opposite_slot": 7,
+      "path": "/World/TIO2/CentrifugeRotor/slot_16",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 17,
+      "opposite_slot": 8,
+      "path": "/World/TIO2/CentrifugeRotor/slot_17",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    },
+    {
+      "slot": 18,
+      "opposite_slot": 9,
+      "path": "/World/TIO2/CentrifugeRotor/slot_18",
+      "diameter_m": 0.0116,
+      "geometry_fit_verified": false
+    }
+  ],
+  "pose_validation": "design frames only; grasp/path unverified"
+}

@@ -1,0 +1,190 @@
+{
+  "collections": {
+    "INPUT": {
+      "prim_path": "/World/TIO2/Fractions/INPUT",
+      "position_m": [
+        -0.19,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TFT": {
+      "prim_path": "/World/TIO2/Fractions/TFT",
+      "position_m": [
+        -0.164,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TW1": {
+      "prim_path": "/World/TIO2/Fractions/TW1",
+      "position_m": [
+        -0.138,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TW2": {
+      "prim_path": "/World/TIO2/Fractions/TW2",
+      "position_m": [
+        -0.112,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TW3": {
+      "prim_path": "/World/TIO2/Fractions/TW3",
+      "position_m": [
+        -0.08600000000000001,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TW4": {
+      "prim_path": "/World/TIO2/Fractions/TW4",
+      "position_m": [
+        -0.06,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TW5": {
+      "prim_path": "/World/TIO2/Fractions/TW5",
+      "position_m": [
+        -0.034,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "TE": {
+      "prim_path": "/World/TIO2/Fractions/TE",
+      "position_m": [
+        -0.008000000000000007,
+        0.28,
+        0.81
+      ],
+      "assembly": false
+    },
+    "A1": {
+      "prim_path": "/World/TIO2/Samples/A1_column",
+      "position_m": [
+        0.12,
+        -0.16,
+        0.8
+      ],
+      "assembly": true,
+      "identity_semantics": "column assembly / preprocessing receiver"
+    },
+    "A2": {
+      "prim_path": "/World/TIO2/Samples/A2_column",
+      "position_m": [
+        0.19,
+        -0.16,
+        0.8
+      ],
+      "assembly": true
+    },
+    "A3": {
+      "prim_path": "/World/TIO2/Samples/A3",
+      "position_m": [
+        -0.13,
+        0.035,
+        0.8
+      ],
+      "assembly": false
+    },
+    "A4": {
+      "prim_path": "/World/TIO2/Samples/A4",
+      "position_m": [
+        -0.13,
+        0.09,
+        0.8
+      ],
+      "assembly": false
+    },
+    "B1": {
+      "prim_path": "/World/TIO2/Samples/B1",
+      "position_m": [
+        -0.06,
+        0.035,
+        0.8
+      ],
+      "assembly": false,
+      "identity_semantics": "first flowthrough for reload"
+    },
+    "B2": {
+      "prim_path": "/World/TIO2/Samples/B2",
+      "position_m": [
+        -0.06,
+        0.09,
+        0.8
+      ],
+      "assembly": false
+    },
+    "C1": {
+      "prim_path": "/World/TIO2/Samples/C1",
+      "position_m": [
+        0.010000000000000009,
+        0.035,
+        0.8
+      ],
+      "assembly": false,
+      "identity_semantics": "combined eluate"
+    },
+    "C2": {
+      "prim_path": "/World/TIO2/Samples/C2",
+      "position_m": [
+        0.010000000000000009,
+        0.09,
+        0.8
+      ],
+      "assembly": false
+    },
+    "ROTOR_1": {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_01/loaded",
+      "position_m": [
+        0,
+        0,
+        -0.006
+      ],
+      "assembly": true
+    },
+    "ROTOR_10": {
+      "prim_path": "/World/TIO2/CentrifugeRotor/slot_10/loaded",
+      "position_m": [
+        0,
+        0,
+        -0.006
+      ],
+      "assembly": true
+    }
+  },
+  "reagents": [
+    "sample",
+    "standard",
+    "BindingEquilibration",
+    "Wash",
+    "Elution",
+    "LCMS_water",
+    "FA_0p1",
+    "control"
+  ],
+  "optional_fractions": [
+    "INPUT",
+    "TFT",
+    "TW1",
+    "TW2",
+    "TW3",
+    "TW4",
+    "TW5",
+    "TE"
+  ],
+  "stock_beads_present": false
+}
